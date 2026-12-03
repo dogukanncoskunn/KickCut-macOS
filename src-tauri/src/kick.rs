@@ -90,6 +90,11 @@ pub async fn web_api(path: String) -> Result<Option<String>, String> {
     let res = client()?
         .get(format!("https://web.kick.com/api/v1/{path}"))
         .header("Accept", "application/json")
+        // Say plainly what is asking; nothing here poses as a browser.
+        .header(
+            reqwest::header::USER_AGENT,
+            concat!("KickCut/", env!("CARGO_PKG_VERSION"), " (macOS)"),
+        )
         .send()
         .await
         .map_err(|_| "Could not reach Kick. Check your connection and try again.".to_string())?;
