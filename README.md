@@ -104,8 +104,8 @@ only hosts the app contacts:
 
 | Host | Why |
 |---|---|
-| `kick.com` | broadcast list and VOD metadata |
-| `images.kick.com` | broadcast thumbnails |
+| `kick.com` | channel lookup (slug to id) |
+| `web.kick.com` | broadcast list, VOD metadata and thumbnails |
 | `stream.kick.com` | the playlists and the video segments |
 | `ffmpeg.martin-riedl.de` | the one-time FFmpeg download |
 | `github.com`, `release-assets.githubusercontent.com` | one small check per launch for a newer version, and the update itself if you accept it — GitHub serves release files from the second |
