@@ -73,6 +73,40 @@ pub async fn get_text(url: &str) -> Result<String, String> {
 }
 
 /// The quality options behind a master playlist, best first.
+/// One GET on Kick's web API (`web.kick.com/api/v1/<path>`); `None` on 404.
+///
+/// The VOD records moved there in 2026-12. Unlike `kick.com/api`, it does not
+/// grant CORS to WebKit's `tauri://localhost` origin, so on macOS the webview
+/// cannot read it and the request comes from here instead. Only that API is
+/// reachable through this command: the path is checked, not a whole URL taken.
+#[tauri::command]
+pub async fn web_api(path: String) -> Result<Option<String>, String> {
+    if path.is_empty()
+        || path.contains("..")
+        || !path.chars().all(|c| c.is_ascii_alphanumeric() || "/-_".contains(c))
+    {
+        return Err("Invalid Kick API path.".into());
+    }
+    let res = client()?
+        .get(format!("https://web.kick.com/api/v1/{path}"))
+        .header("Accept", "application/json")
+        .send()
+        .await
+        .map_err(|_| "Could not reach Kick. Check your connection and try again.".to_string())?;
+
+    let status = res.status();
+    if status == reqwest::StatusCode::NOT_FOUND {
+        return Ok(None);
+    }
+    if !status.is_success() {
+        return Err(format!("Kick answered {}.", status.as_u16()));
+    }
+    res.text()
+        .await
+        .map(Some)
+        .map_err(|_| "Kick's response could not be read.".to_string())
+}
+
 #[tauri::command]
 pub async fn renditions(master_url: String) -> Result<Vec<Rendition>, String> {
     let body = get_text(&master_url).await?;

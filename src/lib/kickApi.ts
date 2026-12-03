@@ -1,3 +1,4 @@
+import { invoke } from "@tauri-apps/api/core";
 import type { Vod } from "./api";
 
 /*
@@ -23,24 +24,6 @@ import type { Vod } from "./api";
 
 const API = "https://kick.com/api";
 
-async function getJson(url: string): Promise<unknown> {
-  let res: Response;
-  try {
-    res = await fetch(url, { headers: { Accept: "application/json" } });
-  } catch {
-    throw new Error("Could not reach Kick. Check your connection and try again.");
-  }
-  if (res.status === 404) {
-    throw new Error("Kick has no record of that - the VOD may have expired or been deleted.");
-  }
-  if (!res.ok) throw new Error(`Kick answered ${res.status}.`);
-  try {
-    return await res.json();
-  } catch {
-    throw new Error("Kick's response could not be read.");
-  }
-}
-
 /*
  * Every field is read defensively. These endpoints are undocumented, and a
  * payload change should degrade one card rather than fail the whole request.
@@ -57,8 +40,26 @@ const obj = (v: unknown): Raw | null => (v && typeof v === "object" ? (v as Raw)
  * now carries an empty `source`, and `GET /api/v1/video/{uuid}` answers 405.
  * On the web API the list leaves `recording_url` empty too; only the
  * single-video record fills it, so every card costs one extra GET.
+ *
+ * It does not grant CORS to WebKit's `tauri://localhost` origin, so these
+ * requests go through the Rust `web_api` command rather than `fetch`.
  */
-const WEB_API = "https://web.kick.com/api/v1";
+async function webJson(path: string): Promise<unknown> {
+  let body: string | null;
+  try {
+    body = await invoke<string | null>("web_api", { path });
+  } catch (e) {
+    throw new Error(String(e));
+  }
+  if (body === null) {
+    throw new Error("Kick has no record of that - the VOD may have expired or been deleted.");
+  }
+  try {
+    return JSON.parse(body);
+  } catch {
+    throw new Error("Kick's response could not be read.");
+  }
+}
 
 /** Map one web-API video record to the card the UI renders. */
 function toVod(v: Raw, channelHint: string): Vod | null {
@@ -93,7 +94,7 @@ async function channelId(slug: string): Promise<number> {
 }
 
 async function videoRecord(chId: number, videoId: string): Promise<Raw | null> {
-  return obj(obj(await getJson(`${WEB_API}/channels/${chId}/videos/${encodeURIComponent(videoId)}`))?.data);
+  return obj(obj(await webJson(`channels/${chId}/videos/${encodeURIComponent(videoId)}`))?.data);
 }
 
 /**
@@ -108,7 +109,7 @@ export async function channelVods(input: string): Promise<Vod[]> {
   if (!slug) throw new Error("Type a channel name first.");
 
   const chId = await channelId(slug);
-  const list = obj(await getJson(`${WEB_API}/channels/${chId}/videos`))?.data;
+  const list = obj(await webJson(`channels/${chId}/videos`))?.data;
   if (!Array.isArray(list)) throw new Error(`No channel named "${slug}" was found on Kick.`);
 
   // One record failing should cost one card, not the whole list.

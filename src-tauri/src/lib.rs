@@ -16,6 +16,7 @@ pub fn run() {
         .manage(download::Downloads::default())
         .invoke_handler(tauri::generate_handler![
             kick::renditions,
+            kick::web_api,
             hls::playlist_summary,
             hls::plan_range,
             ffmpeg::ffmpeg_status,
