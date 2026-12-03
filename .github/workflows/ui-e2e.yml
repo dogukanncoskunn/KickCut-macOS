@@ -29,7 +29,7 @@ on:
 
 jobs:
   ui:
-    runs-on: macos-14
+    runs-on: macos-15
     timeout-minutes: 40
     env:
       OUT_DIR: /tmp/kickcut-e2e
