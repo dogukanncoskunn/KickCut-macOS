@@ -717,7 +717,7 @@ mod tests {
         .await
         .expect("ffmpeg should produce a file");
 
-        let verified = verify(&tools, &output, 12.0, 30.0).await.expect("verify");
+        let verified = verify(&tools, &output, 12.0).await.expect("verify");
         assert!(
             (verified.seconds - 12.0).abs() < 0.5,
             "the gap was copied in: {:.2}s instead of 12s",
