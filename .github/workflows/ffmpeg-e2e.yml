@@ -71,6 +71,14 @@ jobs:
           KICKCUT_TEST_FFMPEG_DIR: ${{ github.workspace }}/ffbin
         run: cargo test --lib -- --ignored --nocapture an_ffmpeg_already_on_path
 
+      # A reconnect gap shorter than ffmpeg's default threshold must be closed,
+      # not copied into the MP4 as a frozen picture with early audio.
+      - name: A short reconnect gap is closed
+        working-directory: src-tauri
+        env:
+          KICKCUT_TEST_FFMPEG_DIR: ${{ github.workspace }}/ffbin
+        run: cargo test --lib -- --ignored --nocapture a_short_reconnect_gap
+
       # The whole pipeline against real segments: downloaded, joined, muxed by
       # the real FFmpeg, then read back with ffprobe. A media playlist URL
       # expires, so it is passed in rather than pinned.
