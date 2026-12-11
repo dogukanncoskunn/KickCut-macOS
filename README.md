@@ -124,7 +124,8 @@ On disk, measured on the same run:
 
 | Where | What |
 |---|---|
-| `~/Library/Application Support/com.unsatisfied0.kickcut` | FFmpeg; one small record per download (title, channel, quality, folder, file name), kept until you remove it from the list; the segments of a download still in progress, deleted when it finishes |
+| `~/Library/Application Support/com.unsatisfied0.kickcut` | FFmpeg; one small record per download (title, channel, quality, folder, file name), kept until you remove it from the list |
+| `.kickcut-parts` inside the output folder you chose | the segments of a download still in progress, on the disk you save to; deleted when it finishes |
 | `~/Library/WebKit/com.unsatisfied0.kickcut` | your settings — language, theme, output folder |
 | `~/Library/Caches/com.unsatisfied0.kickcut` | the web engine's cache of Kick's replies and thumbnails, a few megabytes |
 | `~/Library/Saved Application State/com.unsatisfied0.kickcut.savedState` | window position, kept by macOS |

@@ -169,7 +169,8 @@ jobs:
             echo '```'
           } | tee footprint.md >> "$GITHUB_STEP_SUMMARY"
 
-          leftovers=$(find "$HOME/Library/Application Support/com.unsatisfied0.kickcut" \( -name '*.ts' -o -name '*.part' \) 2> /dev/null | wc -l)
+          leftovers=$(find "$HOME/Library/Application Support/com.unsatisfied0.kickcut" "$OUT_DIR" \( -name '*.ts' -o -name '*.part' \) 2> /dev/null | wc -l)
+          if [ -e "$OUT_DIR/.kickcut-parts" ]; then echo "A finished job left its .kickcut-parts folder behind."; exit 1; fi
           if [ "$leftovers" -ne 0 ]; then echo "A finished job left $leftovers segment file(s) behind."; exit 1; fi
 
       - name: Check the MP4
