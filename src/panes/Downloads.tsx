@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { confirm } from "@tauri-apps/plugin-dialog";
 import { useLocale, useT } from "../i18n";
 import { useQueue } from "../lib/Queue";
@@ -42,10 +43,10 @@ export function Downloads() {
     });
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-2">
       {error ? <Note kind="error">{error}</Note> : null}
-      {history.map((job) => (
-        <div key={job.id} className="flex flex-col gap-1.5">
+      {history.map((job, i) => (
+        <div key={job.id} className="stagger flex flex-col gap-1.5" style={{ "--i": i } as CSSProperties}>
           <JobCard
             job={job}
             onResume={resume}
@@ -61,7 +62,7 @@ export function Downloads() {
             }}
             onForget={(id) => cancel(id, false)}
           />
-          <span className="px-1 font-mono text-mini text-muted">
+          <span className="font-mono text-mini text-faint">
             {t("downloads.completed", { when: when(job.createdAt) })}
           </span>
         </div>
