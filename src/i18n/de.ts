@@ -38,6 +38,7 @@ export const de: Messages = {
   "update.later": "Später",
   "update.installing": "Update wird geladen…",
   "update.restarting": "Neustart…",
+  "update.failed.readonly": "macOS führt diese Kopie von einem schreibgeschützten Ort aus. Beenden Sie KickCut, öffnen Sie es aus dem Programme-Ordner und versuchen Sie es erneut.",
   "update.failed": "Das Update konnte nicht installiert werden",
   "theme.dark": "Dunkles Design",
   "theme.light": "Helles Design",

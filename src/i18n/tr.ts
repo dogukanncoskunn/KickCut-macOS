@@ -38,6 +38,7 @@ export const tr: Messages = {
   "update.later": "Sonra",
   "update.installing": "Güncelleme indiriliyor…",
   "update.restarting": "Yeniden başlatılıyor…",
+  "update.failed.readonly": "macOS bu kopyayı salt okunur bir konumdan çalıştırıyor. KickCut'ı kapatıp Applications klasöründen açın ve tekrar deneyin.",
   "update.failed": "Güncelleme kurulamadı",
   "theme.dark": "Koyu tema",
   "theme.light": "Açık tema",

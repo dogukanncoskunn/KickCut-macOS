@@ -83,7 +83,18 @@ export function UpdateNotice() {
                     : t("update.failed")}
             </p>
             {stage.kind === "failed" ? (
-              <p className="mt-1 font-mono text-small text-rose-text">{stage.message}</p>
+              <>
+                {/*
+                  EROFS: the running copy sits somewhere macOS will not let us
+                  write - the disk image, or a quarantined copy macOS runs from a
+                  read-only mirror (App Translocation). Nothing we can retry, so
+                  say what to do; the raw error stays below for diagnosis.
+                */}
+                {/os error 30|read-only/i.test(stage.message) ? (
+                  <p className="mt-1 text-small text-body">{t("update.failed.readonly")}</p>
+                ) : null}
+                <p className="mt-1 font-mono text-small text-rose-text">{stage.message}</p>
+              </>
             ) : null}
           </div>
         </div>

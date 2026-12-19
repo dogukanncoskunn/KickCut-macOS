@@ -41,6 +41,7 @@ export const en = {
   "update.later": "Later",
   "update.installing": "Downloading the update…",
   "update.restarting": "Restarting…",
+  "update.failed.readonly": "macOS is running this copy from a read-only location. Quit KickCut, open it from the Applications folder and try again.",
   "update.failed": "The update could not be installed",
   "theme.dark": "Dark theme",
   "theme.light": "Light theme",
